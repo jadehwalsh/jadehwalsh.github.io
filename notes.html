@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes Grid Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left-row">
+      <a href="index.html">
+        <img src="images/web icon 1-Photoroom.png" alt="First top left image" class="navbar-icon">
+      </a>
+      <a href="writing.html">
+        <img src="images/web icon 2-Photoroom.png" alt="Second top left image" class="navbar-icon">
+      </a>
+      <a href="notes.html">
+        <img src="images/Scrapbook Icon.png" alt="Third top left image" class="navbar-icon">
+      </a>
+    </div>
+
+    <img src="images/Initials Background Removed.png" alt="Website logo" class="hero-logo">
+    <img src="images/crow icon Background Removed.png" alt="Top right image" class="top-right-img">
+  </header>
+
+  <div id="grid">
+    <div class="item">
+      <img src="images/Public Image Domain Icon.png" alt="Public Image Domain Archive">
+      <p>Public Domain Image Archive <a href="https://pdimagearchive.org/infinite-view/" target="_blank" rel="noopener noreferrer">(link)</a></p>
+    </div>
+    <div class="item">
+      <p><strong>currently reading:</strong> bread of angels, patti smith</p>
+    </div>
+    <div class="item">
+      <p>'Live in bright worlds of past, then you will make them up from a feather, a word, the color of an old woman's eye.' - Sylvia Plath, Journals (26 September 1959)</p>
+    </div>
+    <div class="item">
+      <p>Dracula, read by Christopher Lee <a href="https://www.youtube.com/watch?v=Zw-Sq6wZdio" target="_blank" rel="noopener noreferrer">(link)</a></p>
+    </div>
+    <div class="item">
+      <img src="images/max ernst the forest and blue sun.jpg" alt="Max Ernst, The Forest and the Blue Sun, 1927.">
+      <p>Max Ernst, The Forest and the Blue Sun, 1927.</p>
+    </div>
+    <div class="item">
+      <p>Rijksmuseum <a href="https://www.rijksmuseum.nl/en/collection/search?collectionSearchContext=Art&page=2&sortingType=Popularity&view=gallery" target="_blank" rel="noopener noreferrer">(link)</a></p>
+    </div>
+    <div class="item">
+      <p>soft.space: three web-based experiences exploring the human-computer connection through browser-based art <a href="https://www.softspace.world/about" target="_blank" rel="noopener noreferrer">(link)</a></p>
+    </div>
+    <div class="item">
+      <p>All of the art on my website is hand drawn in procreate, inspired by linocut printing.</p>
+    </div>
+    <div class="item" id="moon-note">
+      <p id="moon-emoji" style="font-size: 32px; line-height: 1.2;">🌕</p>
+      <p id="moon-phase-name"><strong>Syncing moon phase...</strong></p>
+      <p id="moon-cycle-info"></p>
+    </div>
+    <div class="item">
+      <p>'a handmade web' by J.R. Carpenter (handmade webpages as an artform) <a href="https://www.luckysoap.com/statements/handmadeweb.html" target="_blank" rel="noopener noreferrer">(link)</a></p>
+    </div>
+    <div class="item">
+      <p>The Library of Babel: 'By this art you may contemplate the variations of the 23 letters...' <a href="https://libraryofbabel.info/" target="_blank" rel="noopener noreferrer">(link)</a></p>
+    </div>
+    <div class="item">
+      <p>Jorge Luis Borges, 'The Library of Babel' <a href="https://maskofreason.wordpress.com/wp-content/uploads/2011/02/the-library-of-babel-by-jorge-luis-borges.pdf" target="_blank" rel="noopener noreferrer">(link)</a></p>
+    </div>
+  </div>
+
+  <script>
+    (function updateMoonNote() {
+      const synodicMonth = 29.53058867;
+      const knownNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+      const nowMs = Date.now();
+
+      const daysSinceNew = (nowMs - knownNewMoonMs) / (1000 * 60 * 60 * 24);
+      let cyclePosition = (daysSinceNew % synodicMonth) / synodicMonth;
+      if (cyclePosition < 0) cyclePosition += 1;
+
+      const lunarDay = cyclePosition * synodicMonth;
+      const illuminationPct = Math.round(((1 - Math.cos(cyclePosition * 2 * Math.PI)) / 2) * 100);
+
+      const phases = [
+        { max: 0.03, name: "New Moon", emoji: "🌑" },
+        { max: 0.22, name: "Waxing Crescent", emoji: "🌒" },
+        { max: 0.28, name: "First Quarter", emoji: "🌓" },
+        { max: 0.47, name: "Waxing Gibbous", emoji: "🌔" },
+        { max: 0.53, name: "Full Moon", emoji: "🌕" },
+        { max: 0.72, name: "Waning Gibbous", emoji: "🌖" },
+        { max: 0.78, name: "Last Quarter", emoji: "🌗" },
+        { max: 0.97, name: "Waning Crescent", emoji: "🌘" },
+        { max: 1.01, name: "New Moon", emoji: "🌑" }
+      ];
+
+      const current = phases.find((p) => cyclePosition < p.max) || phases[0];
+
+      document.getElementById("moon-emoji").textContent = current.emoji;
+      document.getElementById("moon-phase-name").innerHTML = "<strong>" + current.name + "</strong>";
+      document.getElementById("moon-cycle-info").textContent =
+        "Day " + lunarDay.toFixed(1) + " of " + synodicMonth.toFixed(1) + " · ~" + illuminationPct + "% lit";
+    })();
+  </script>
+</body>
+</html>
